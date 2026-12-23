@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papers — Punjab Board Paper System | Made by CodeHours</title>
+<meta name="description" content="Create Punjab Board pattern papers for Class 9, 10, First Year and Second Year. MCQs, short and long questions with Word, PowerPoint, PDF and Excel export. Made by CodeHours — codehours.online">
+<link rel="stylesheet" href="style.css?v=20261222f"><link rel="stylesheet" href="esheet.css?v=20261222f"></head>
+<body>
+<div id="authOverlay" class="auth-overlay">
+ <div class="auth-box">
+  <div class="auth-brand"><div class="logo">P</div><div><b>Papers</b><span>by CodeHours · codehours.online</span></div></div>
+  <div class="auth-tabs">
+   <button type="button" id="tabSignin" class="auth-tab active" onclick="authTab('signin')">Sign In</button>
+   <button type="button" id="tabSignup" class="auth-tab" onclick="authTab('signup')">Sign Up</button>
+  </div>
+  <div id="authSignin">
+   <label class="auth-label">Enter your username
+    <input id="authUsername" placeholder="Your username" autocomplete="username" autocapitalize="none">
+   </label>
+   <button type="button" class="btn primary auth-btn" id="authSigninBtn" onclick="doSignin()">Sign In →</button>
+   <p class="auth-note">Pehli dafa aaye hain? Upar <b>Sign Up</b> dabayen.</p>
+  </div>
+  <div id="authSignup" class="hidden">
+   <label class="auth-label">Enter your name
+    <input id="authName" placeholder="Your name" autocomplete="name">
+   </label>
+   <button type="button" class="btn primary auth-btn" id="authSignupBtn" onclick="doSignup()">Sign Up →</button>
+   <p class="auth-note">Bas naam likhein — account ban jayega, password nahi chahiye. Agli dafa isi naam se Sign In karein.</p>
+  </div>
+  <p id="authError" class="auth-error hidden"></p>
+ </div>
+</div>
+<aside class="side">
+ <div class="brand"><div class="logo">P</div><div><b>Papers</b><span>by CodeHours</span></div></div>
+ <nav>
+  <button class="nav active" data-view="dashboard">▦ Dashboard</button>
+  <button class="nav" data-view="builder">✎ Paper Builder</button>
+  <button class="nav" data-view="preview">⎙ Preview &amp; Export</button>
+  <button class="nav" data-view="esheet">▦ E-Sheet Answer Book</button>
+ </nav>
+ <div class="sidebox"><b>Punjab Board Pattern 2026-27</b><p>Class 9 · 10 · First Year · Second Year<br>Har subject ka apna pattern —<br>subject select karte hi auto-load.<br>Har section ke sath <b>Add</b> button hai.</p></div>
+ <div class="madeby"><span>Made by</span><a href="https://codehours.online" target="_blank" rel="noopener">CodeHours</a>
+ <a class="madeby-link" href="https://codehours.online" target="_blank" rel="noopener">codehours.online ↗</a></div>
+ <p class="foot">Auto-save ON — data database<br>mein mehfooz rehta hai.</p>
+</aside>
+<main>
+ <header class="top"><div><h1 id="pageTitle">Dashboard</h1><p id="pageSub">Punjab Board paper making, made simple for teachers.</p></div>
+ <div class="topbtns"><span id="userChip" class="user-chip hidden"></span><button class="btn ghost hidden" id="signOutBtn" onclick="doSignout()">Sign Out</button><button class="btn ghost" id="exportJson">Backup JSON</button><label class="btn ghost file">Import<input type="file" id="importJson" accept=".json" hidden></label><button class="btn primary" onclick="showView('builder')">+ New Paper</button></div></header>
+
+ <section id="view-dashboard" class="view">
+  <div class="card flowcard">
+   <div class="flowhead"><div><h2>Make a Paper</h2><p class="muted">Punjab Board — pehle class select karein, phir subject.</p></div>
+   <div class="flowsteps"><span id="stepDot1" class="active">1 · Class</span><span id="stepDot2">2 · Subject</span><span>3 · Paper</span></div></div>
+   <div id="flowStep1"><h3>Step 1 — Select Class</h3><div class="classgrid" id="classGrid"></div></div>
+   <div id="flowStep2" class="hidden">
+    <div class="row between wrap"><h3 id="flowSubjectTitle">Step 2 — Select Subject</h3>
+    <button class="btn ghost sm" id="flowBack">← Change Class</button></div>
+    <div class="subjectgrid" id="subjectGrid"></div>
+   </div>
+  </div>
+  <div class="stats">
+   <div class="stat"><span>Total Questions</span><b id="stTotal">0</b><small>in question bank</small></div>
+   <div class="stat"><span>MCQs + Objective</span><b id="stMcq">0</b><small>Section I</small></div>
+   <div class="stat"><span>Short Questions</span><b id="stShort">0</b><small>Section II</small></div>
+   <div class="stat"><span>Long + Custom</span><b id="stLong">0</b><small>Section III</small></div>
+  </div>
+  <div class="card quickadd"><div><h2>Add Questions — Quick Buttons</h2><p class="muted">Ek click mein question add karein. MCQ mein sahi jawab A / B / C / D button se select hota hai.</p></div>
+   <div class="quickadd-btns"><button class="btn primary addbig" onclick="quickAdd('mcq')">＋ Add MCQ</button>
+   <button class="btn addbig" onclick="quickAdd('short')">＋ Add Short</button>
+   <button class="btn addbig" onclick="quickAdd('long')">＋ Add Long</button></div></div>
+  <div class="grid2">
+   <div class="card"><h2>How it works</h2><ol class="steps"><li><b>Add questions</b> — MCQs, short and long, by chapter.</li><li><b>Build paper</b> — school name, time, marks, attempt-any rules.</li><li><b>Download</b> — Word, PowerPoint, PDF (print) or Excel, ready for class.</li></ol></div>
+  </div>
+  <div class="card"><h2>Subjects covered</h2><div id="subjectChips" class="chips"></div></div>
+ </section>
+
+ <section id="view-bank" class="view hidden">
+  <div class="card">
+   <div class="row between wrap"><h2 id="formTitle">Add Question</h2>
+    <div class="topbtns"><button class="btn primary" type="button" onclick="quickAdd('mcq')">＋ Add MCQ</button>
+    <button class="btn" type="button" onclick="quickAdd('short')">＋ Short</button>
+    <button class="btn" type="button" onclick="quickAdd('long')">＋ Long</button>
+    <button class="btn ghost sm" id="resetForm" type="button">Clear</button></div></div>
+   <form id="qForm">
+    <input type="hidden" id="qId"><input type="hidden" id="qAnswer" value="A">
+    <div class="typebtns" role="group" aria-label="Question type">
+     <button type="button" class="typebtn" data-qtype="mcq">◉ MCQ<small>4 options · 1 mark</small></button>
+     <button type="button" class="typebtn" data-qtype="short">✎ Short Question<small>2 marks</small></button>
+     <button type="button" class="typebtn" data-qtype="long">☰ Long Question<small>8 marks</small></button>
+    </div>
+    <select id="qType" class="hidden" aria-hidden="true" tabindex="-1"><option value="mcq">MCQ</option><option value="short">Short Question</option><option value="long">Long Question</option><option value="truefalse">True / False</option><option value="fill">Fill Blank</option><option value="custom">Custom</option></select>
+    <div class="formgrid">
+     <label>Class<select id="qClass"></select></label>
+     <label>Subject<select id="qSubject"></select></label>
+     <label>Chapter / Topic<input id="qChapter" placeholder="e.g. Chapter 1 — Measurements" required></label>
+     <label>Marks<input id="qMarks" type="number" min="1" value="1"></label>
+     <label>Difficulty<select id="qDiff"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label>
+    </div>
+    <label class="full">Question<textarea id="qText" rows="2" required placeholder="Write the question here…"></textarea></label>
+    <div id="mcqOpts">
+     <p class="mcqhint">Options likhein, phir <b>sahi jawab wale letter button (A / B / C / D)</b> par click karein — woh green ho jayega.</p>
+     <div class="optgrid">
+      <div class="optrow" data-opt="A"><button type="button" class="optletter" data-answer="A" title="Mark A as correct">A</button><input id="optA" placeholder="Option A likhein…"><span class="optcorrect">✓ Correct</span></div>
+      <div class="optrow" data-opt="B"><button type="button" class="optletter" data-answer="B" title="Mark B as correct">B</button><input id="optB" placeholder="Option B likhein…"><span class="optcorrect">✓ Correct</span></div>
+      <div class="optrow" data-opt="C"><button type="button" class="optletter" data-answer="C" title="Mark C as correct">C</button><input id="optC" placeholder="Option C likhein…"><span class="optcorrect">✓ Correct</span></div>
+      <div class="optrow" data-opt="D"><button type="button" class="optletter" data-answer="D" title="Mark D as correct">D</button><input id="optD" placeholder="Option D likhein…"><span class="optcorrect">✓ Correct</span></div>
+     </div>
+    </div>
+    <div class="savebar">
+     <button class="btn primary addbig" type="submit" id="saveNextBtn">✓ Save &amp; Add Next MCQ</button>
+     <button class="btn addbig" type="submit" id="saveBtn">Save Question</button>
+     <span class="muted" id="sessionCount"></span>
+    </div>
+    <p class="muted">Tez entry: <b>Ctrl + Enter</b> = Save &amp; Add Next. Class, subject aur chapter wohi rehte hain — sirf naya question likhein.</p>
+   </form>
+  </div>
+  <div class="card">
+   <div class="row between wrap"><h2>Question Bank</h2>
+    <div class="filters"><select id="fClass"></select><select id="fSubject"></select>
+    <select id="fType"><option value="">All Types</option><option value="mcq">MCQ</option><option value="short">Short</option><option value="long">Long</option></select>
+    <input id="fSearch" placeholder="Search question / chapter…"></div></div>
+   <div class="tablewrap"><table><thead><tr><th>Class</th><th>Subject</th><th>Chapter</th><th>Type</th><th>Question</th><th>Marks</th><th></th></tr></thead><tbody id="qTable"></tbody></table></div>
+   <p class="muted" id="qEmpty"></p>
+  </div>
+ </section>
+
+ <section id="view-builder" class="view hidden">
+  <div class="builder-layout">
+   <div class="builder-form">
+   <div class="card"><h2>Paper Details</h2>
+    <div class="formgrid">
+     <label>Paper Type<select id="pMode"><option value="board">Full Board Paper (Punjab Pattern)</option><option value="chapter">Chapter Test</option></select></label>
+     <label>Default Pattern Preset<select id="pPreset"></select></label>
+     <label class="span2" id="chapterWrap" style="display:none">Select Chapter<select id="pChapter"></select></label>
+    </div>
+    <p class="muted" id="presetNote"></p>
+    <div class="formgrid">
+     <label class="span2">School / Academy Name<input id="pSchool" placeholder="School / Academy ka naam likhein"></label>
+     <label>School / Academy Logo<input type="file" id="pLogo" accept="image/*"></label>
+     <div class="logobox" id="logoBox" style="display:none"><img id="logoPreview" alt="School / academy logo"><button type="button" class="btn ghost sm" id="removeLogo">Remove logo</button></div>
+     <label>Exam Name<input id="pExam" placeholder="e.g. Annual Examination 2027"></label>
+     <label>Date<input id="pDate" type="date"></label>
+     <label>Class<select id="pClass"></select></label>
+     <label>Subject<select id="pSubject"></select></label>
+     <label>Time Allowed<input id="pTime" value="3 Hours"></label>
+     <label>Paper Code<input id="pCode" placeholder="e.g. 101"></label>
+    </div>
+    <div class="sec-block" id="secBlock-mcq">
+     <div class="sec-head"><h3>Section I — MCQs</h3><span class="sec-count" id="secCount-mcq"></span></div>
+     <div class="sec-addrow"><button class="btn primary sm" type="button" onclick="secAdd('mcq','mcq')">＋ Add MCQ</button>
+      <button class="btn sm" type="button" onclick="secAdd('mcq','truefalse')">＋ True/False</button>
+      <button class="btn sm" type="button" onclick="secAdd('mcq','fill')">＋ Fill Blank</button>
+      <button class="btn ghost sm" type="button" onclick="secToggleBank('mcq')">▤ Bank se select karein</button></div>
+     <div class="formgrid"><label>Questions<input id="nMcq" type="number" min="0" value="12"></label><label>Marks Each<input id="mMcq" type="number" min="1" value="1"></label></div>
+     
+     <div class="sec-form hidden" id="secForm-mcq"></div>
+     <div class="sec-bank hidden" id="secBank-mcq">
+      <div class="bb-filters"><input id="secSearch-mcq" placeholder="Search question / chapter…">
+      <button class="btn ghost sm" type="button" onclick="secSelectShown('mcq')">Select all shown</button>
+      <button class="btn ghost sm" type="button" onclick="secToggleBulk('mcq')">⇪ Bulk Add</button></div>
+      <div class="sec-bulk hidden" id="secBulk-mcq">
+       <label class="full">Bulk questions — har line mein ek<textarea id="secBulkText-mcq" rows="6" placeholder="MCQ: Question | Option A | Option B | Option C | Option D | B&#10;Short / Long / Custom: sirf question ki line"></textarea></label>
+       <div class="formgrid"><label>Chapter / Topic<input id="secBulkChapter-mcq" placeholder="e.g. Chapter 1"></label>
+       <label>Marks each<input id="secBulkMarks-mcq" type="number" min="0" step="0.5" value="1"></label></div>
+       <button class="btn primary" type="button" onclick="secBulkSave('mcq')">⇪ Add All</button>
+      </div>
+      <div id="secBankList-mcq" class="bb-list sec-banklist"></div>
+     </div>
+     <div class="sec-selected" id="secSelected-mcq"></div>
+    </div>
+    <div class="sec-block" id="secBlock-short">
+     <div class="sec-head"><h3>Section II — Short Questions</h3><span class="sec-count" id="secCount-short"></span></div>
+     <div class="sec-addrow"><button class="btn primary sm" type="button" onclick="secAdd('short','short')">＋ Add Short Question</button>
+      <button class="btn ghost sm" type="button" onclick="secToggleBank('short')">▤ Bank se select karein</button></div>
+     <div class="formgrid"><label>Total Given<input id="nShort" type="number" min="0" value="24"></label><label>Attempt Any<input id="aShort" type="number" min="0" value="15"></label><label>Marks Each<input id="mShort" type="number" min="1" value="2"></label></div>
+     
+     <div class="sec-form hidden" id="secForm-short"></div>
+     <div class="sec-bank hidden" id="secBank-short">
+      <div class="bb-filters"><input id="secSearch-short" placeholder="Search question / chapter…">
+      <button class="btn ghost sm" type="button" onclick="secSelectShown('short')">Select all shown</button>
+      <button class="btn ghost sm" type="button" onclick="secToggleBulk('short')">⇪ Bulk Add</button></div>
+      <div class="sec-bulk hidden" id="secBulk-short">
+       <label class="full">Bulk questions — har line mein ek<textarea id="secBulkText-short" rows="6" placeholder="MCQ: Question | Option A | Option B | Option C | Option D | B&#10;Short / Long / Custom: sirf question ki line"></textarea></label>
+       <div class="formgrid"><label>Chapter / Topic<input id="secBulkChapter-short" placeholder="e.g. Chapter 1"></label>
+       <label>Marks each<input id="secBulkMarks-short" type="number" min="0" step="0.5" value="1"></label></div>
+       <button class="btn primary" type="button" onclick="secBulkSave('short')">⇪ Add All</button>
+      </div>
+      <div id="secBankList-short" class="bb-list sec-banklist"></div>
+     </div>
+     <div class="sec-selected" id="secSelected-short"></div>
+    </div>
+    <div class="sec-block" id="secBlock-long">
+     <div class="sec-head"><h3>Section III — Long Questions</h3><span class="sec-count" id="secCount-long"></span></div>
+     <div class="sec-addrow"><button class="btn primary sm" type="button" onclick="secAdd('long','long')">＋ Add Long Question</button>
+      <button class="btn ghost sm" type="button" onclick="secToggleBank('long')">▤ Bank se select karein</button></div>
+     <div class="formgrid"><label>Total Given<input id="nLong" type="number" min="0" value="3"></label><label>Attempt Any<input id="aLong" type="number" min="0" value="2"></label><label>Marks Each<input id="mLong" type="number" min="1" value="9"></label></div>
+     
+     <div class="sec-form hidden" id="secForm-long"></div>
+     <div class="sec-bank hidden" id="secBank-long">
+      <div class="bb-filters"><input id="secSearch-long" placeholder="Search question / chapter…">
+      <button class="btn ghost sm" type="button" onclick="secSelectShown('long')">Select all shown</button>
+      <button class="btn ghost sm" type="button" onclick="secToggleBulk('long')">⇪ Bulk Add</button></div>
+      <div class="sec-bulk hidden" id="secBulk-long">
+       <label class="full">Bulk questions — har line mein ek<textarea id="secBulkText-long" rows="6" placeholder="MCQ: Question | Option A | Option B | Option C | Option D | B&#10;Short / Long / Custom: sirf question ki line"></textarea></label>
+       <div class="formgrid"><label>Chapter / Topic<input id="secBulkChapter-long" placeholder="e.g. Chapter 1"></label>
+       <label>Marks each<input id="secBulkMarks-long" type="number" min="0" step="0.5" value="1"></label></div>
+       <button class="btn primary" type="button" onclick="secBulkSave('long')">⇪ Add All</button>
+      </div>
+      <div id="secBankList-long" class="bb-list sec-banklist"></div>
+     </div>
+     <div class="sec-selected" id="secSelected-long"></div>
+    </div>
+    <div class="sec-block" id="secBlock-extra">
+     <div class="sec-head"><h3>Section IV — Extra / Custom (optional)</h3><span class="sec-count" id="secCount-extra"></span></div>
+     <div class="sec-addrow"><button class="btn primary sm" type="button" onclick="secAdd('extra','custom')">＋ Add Custom — essay / translation / diagram / note</button>
+      <button class="btn ghost sm" type="button" onclick="secToggleBank('extra')">▤ Bank se select karein</button></div>
+     
+     <p class="muted sec-note">Jo chahen add karein — is ke marks total mein jud jayenge. Board pattern mein ye section nahi hota, sirf teacher ki marzi se hai.</p>
+     <div class="sec-form hidden" id="secForm-extra"></div>
+     <div class="sec-bank hidden" id="secBank-extra">
+      <div class="bb-filters"><input id="secSearch-extra" placeholder="Search question / chapter…">
+      <button class="btn ghost sm" type="button" onclick="secSelectShown('extra')">Select all shown</button>
+      <button class="btn ghost sm" type="button" onclick="secToggleBulk('extra')">⇪ Bulk Add</button></div>
+      <div class="sec-bulk hidden" id="secBulk-extra">
+       <label class="full">Bulk questions — har line mein ek<textarea id="secBulkText-extra" rows="6" placeholder="MCQ: Question | Option A | Option B | Option C | Option D | B&#10;Short / Long / Custom: sirf question ki line"></textarea></label>
+       <div class="formgrid"><label>Chapter / Topic<input id="secBulkChapter-extra" placeholder="e.g. Chapter 1"></label>
+       <label>Marks each<input id="secBulkMarks-extra" type="number" min="0" step="0.5" value="1"></label></div>
+       <button class="btn primary" type="button" onclick="secBulkSave('extra')">⇪ Add All</button>
+      </div>
+      <div id="secBankList-extra" class="bb-list sec-banklist"></div>
+     </div>
+     <div class="sec-selected" id="secSelected-extra"></div>
+    </div>
+
+    <label class="full">Chapters filter (optional, comma separated — blank = all / selected chapter)<input id="pChapters" placeholder="Chapter 1, Chapter 2"></label>
+    <label class="check bb-autofill"><input type="checkbox" id="bbAutoFill" checked> Auto-fill: jo questions select nahi kiye, woh bank se khud aa jayen <span class="muted">(off = sirf selected questions paper mein jayenge)</span></label>
+    <div class="totalbox">Total Marks <b id="totalMarks">0</b><span id="availInfo"></span></div>
+    <button class="btn primary big" id="generateBtn">Open Preview &amp; Export →</button>
+    <p class="muted">Right side par live preview har change ke saath update hota hai. Shuffle se questions badlein.</p>
+   </div>
+
+   <div class="card"><h2>Pattern Guide</h2>
+    <table class="guide"><tr><th>Class / Subject (2026-27)</th><th>Board Pattern</th></tr>
+    <tr><td>9th / 10th — Physics, Chemistry, Biology</td><td><b>60 marks, 2 hours:</b> 12 MCQs + Short attempt 15/24 × 2 + Long attempt 2/3 × 9</td></tr>
+    <tr><td>9th / 10th — Mathematics</td><td><b>75 marks, 2:30 hours:</b> 15 MCQs + Short attempt 18/27 × 2 + Long attempt 3/5 × 8</td></tr>
+    <tr><td>9th / 10th — Computer Science</td><td><b>50 marks, 2 hours:</b> 10 MCQs + Short attempt 12/18 × 2 + Long attempt 2/3 × 8</td></tr>
+    <tr><td>9th Islamiat / 10th Pakistan Studies</td><td><b>100 marks, 3 hours:</b> 20 MCQs + Short 40/50 + Long 40/30</td></tr>
+    <tr><td>9th / 10th — English 75 · Urdu 75</td><td>English 19 MCQs, Urdu 15 MCQs + subjective (essay, letter, translation waghera)</td></tr>
+    <tr><td>First / Second Year — Physics, Chemistry, Biology, Statistics</td><td><b>85 marks, 3 hours:</b> 17 MCQs + Short attempt 22/33 × 2 + Long attempt 3/5 × 8</td></tr>
+    <tr><td>First / Second Year — Mathematics, English, Urdu, Economics</td><td><b>100 marks, 3 hours:</b> 20 MCQs + 80 subjective</td></tr>
+    <tr><td>First / Second Year — Computer Science</td><td><b>75 marks, 2:30 hours:</b> 15 MCQs + Short attempt 18/27 × 2 + Long attempt 3/5 × 8</td></tr>
+    <tr><td>First Year Islamiat / Second Year Pakistan Studies</td><td><b>50 marks, 2 hours:</b> 10 MCQs + Short + Long</td></tr>
+    <tr><td>Chapter Test</td><td>Default 25 marks / 45 minutes, one selected chapter only (50-mark preset also available)</td></tr></table>
+    <p class="muted">2026-27 pattern class + subject select karte hi auto-load hota hai (PECTAA pairing scheme). Teacher koi bhi count/marks badal sakta hai — paper custom ho jayega, total khud recalculate hoga.</p>
+    <h3>Answer Key</h3><p class="muted">MCQ answer key is included in the Excel export and can be shown under the preview for the teacher.</p>
+    <label class="check"><input type="checkbox" id="showKey" checked> Show MCQ answer key in preview (teacher copy)</label>
+   </div>
+   <div class="save-sticky" id="saveSticky">
+     <div class="save-info"><b>Auto-save ON</b><span id="dbStatus">Jo add karein ge, khud save hota rahega.</span></div>
+     <button class="btn primary addbig" type="button" id="saveAllBtn">💾 Save</button>
+    </div>
+   </div>
+   <div class="live-wrap">
+    <div class="live-head"><div><h2><span class="livedot"></span>Live Preview</h2><p id="liveStatus">Paper bante hi yahan real-time show hoga.</p></div>
+    <div class="topbtns"><button class="btn ghost sm" id="liveShuffle" type="button">↻ Shuffle</button><button class="btn primary sm" id="liveExport" type="button">Export →</button></div></div>
+    <div class="live-scroll"><div id="livePaper" class="paper live-paper"></div></div>
+    <div id="liveKey" class="card live-key"></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="view-preview" class="view hidden">
+  <div class="row between wrap noprint"><h2>Paper Preview</h2>
+   <div class="topbtns"><button class="btn ghost" id="regenBtn">↻ Shuffle Questions</button>
+   <button class="btn primary" id="dlWord">Download Word</button>
+   <button class="btn primary" id="dlPptx">Download PowerPoint</button>
+   <button class="btn primary" id="dlPdf">Download PDF</button>
+   <button class="btn ghost" id="dlExcel">Download Excel</button></div></div>
+  <div id="paper" class="paper"></div>
+  <div id="keyBox" class="card noprint"></div>
+ </section>
+ <section id="view-esheet" class="view hidden">
+  <div class="esheet-layout">
+   <div class="card esheet-form"><h2>E-Sheet Settings</h2>
+    <p class="muted">Board-style answer book: cover + MCQ bubbles + short/long ruled pages + rough work. Har page par institute header aye ga.</p>
+    <div class="formgrid">
+     <label class="span2">Institute Name<input id="eInstitute" placeholder="Institute ka naam likhein"></label>
+     <label class="span2">Address<input id="eAddress" placeholder="e.g. Main Boulevard, Gulberg, Lahore"></label>
+     <label>Phone<input id="ePhone" placeholder="0300 1234567"></label>
+     <label>Institute Logo<input type="file" id="eLogo" accept="image/*"></label>
+     <label>Exam<input id="eExam" placeholder="e.g. Annual Examination 2027"></label>
+     <label>Date<input id="eDate" type="date"></label>
+     <label>Class<select id="eClass"><option>Class 9</option><option>Class 10</option><option>First Year</option><option>Second Year</option></select></label>
+     <label>Subject<input id="eSubject" placeholder="e.g. Physics"></label>
+     <label>Paper Code<input id="eCode" placeholder="e.g. 101"></label>
+     <label>MCQs (max 40)<input id="eMcq" type="number" min="0" max="40" value="15"></label>
+     <label>Short Question Pages<input id="eShortPages" type="number" min="0" max="10" value="2"></label>
+     <label>Long Question Pages<input id="eLongPages" type="number" min="0" max="10" value="2"></label>
+    </div>
+    <button class="btn primary big" id="ePrint" type="button">Print / Download PDF</button>
+    <p class="muted">Print dialog mein "Save as PDF" select karein. Har page alag A4 sheet par aye ga.</p>
+   </div>
+   <div class="esheet-pages" id="esheetPages"></div>
+  </div>
+ </section>
+<footer class="appfoot noprint">Made by <a href="https://codehours.online" target="_blank" rel="noopener"><b>CodeHours</b></a>
+ · <a href="https://codehours.online" target="_blank" rel="noopener">codehours.online</a>
+ · Software Development Studio</footer>
+</main>
+<div id="toast"></div>
+<script src="app.js?v=20261222f"></script><script src="esheet.js?v=20261222f"></script>
+</body></html>

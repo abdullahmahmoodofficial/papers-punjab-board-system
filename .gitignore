@@ -1,0 +1,5 @@
+.db-key.txt
+papers_private/
+*.db
+*.png
+*.pdf

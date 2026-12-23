@@ -1,0 +1,37 @@
+.esheet-layout{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.esheet-pages{display:flex;flex-direction:column;gap:22px}
+.epage{background:#fff;color:#111;width:210mm;max-width:100%;min-height:297mm;margin:0 auto;padding:12mm 14mm;box-shadow:0 4px 24px rgba(0,0,0,.18);box-sizing:border-box;font-family:Georgia,'Times New Roman',serif;position:relative}
+.ehead{text-align:center;border-bottom:2.5px solid #111;padding-bottom:8px;margin-bottom:12px}
+.ehead img{max-height:58px;max-width:140px;object-fit:contain}
+.ehead h2{margin:2px 0;font-size:23px;letter-spacing:.3px}
+.ehead p{margin:1px 0;font-size:12.5px}
+.efoot{position:absolute;bottom:9mm;left:14mm;right:14mm;display:flex;justify-content:space-between;font-size:11px;border-top:1px solid #999;padding-top:5px}
+.epage h3{text-align:center;margin:8px 0 12px;font-size:17px;text-transform:uppercase;letter-spacing:1px}
+.bubble{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border:1.6px solid #111;border-radius:50%;font-size:11px;font-family:Arial,sans-serif;margin:1.5px}
+.bgrid{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.bcol{text-align:center}.bcol b{display:block;border:1.6px solid #111;width:24px;height:26px;margin:0 auto 4px;line-height:26px;font-family:Arial}
+.bcol .bubble{display:flex;margin:2.5px auto}
+.efields{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;margin:14px 0;font-size:14px}
+.efields span{border-bottom:1px dotted #555;display:inline-block;min-width:55%;min-height:18px}
+.echoice{display:flex;gap:26px;justify-content:center;margin:10px 0;font-size:14px;flex-wrap:wrap}
+.einst{border:1.4px solid #111;padding:10px 14px;margin-top:14px;font-size:13px;line-height:1.55}
+.einst .urdu{direction:rtl;text-align:right;font-size:15px;line-height:2}
+.mcqgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 34px}
+.mcqrow{display:flex;align-items:center;gap:8px;border-bottom:1px dotted #bbb;padding:3.5px 2px;font-family:Arial;font-size:13px}
+.mcqrow b{width:26px;text-align:right}
+.mcqrow label{display:flex;align-items:center;gap:2px}
+.ruled{margin-top:6px}
+.ruled .qno{font-weight:bold;font-size:14px;margin:12px 0 2px}
+.ruled .line{border-bottom:1px solid #8fae1b;height:27px}
+.roughlines .line{border-bottom:1px solid #c4c4c4;height:29px}
+@media(max-width:1000px){.esheet-layout{grid-template-columns:1fr}}
+@media print{
+ body.print-esheet .side,body.print-esheet .top,body.print-esheet #toast,body.print-esheet .esheet-form,body.print-esheet .esheet-tools{display:none!important}
+ body.print-esheet main{margin:0;padding:0;max-width:none}
+ body.print-esheet .view{display:none!important}
+ body.print-esheet #view-esheet{display:block!important}
+ body.print-esheet .esheet-layout{display:block}
+ body.print-esheet .epage{box-shadow:none;width:auto;min-height:0;height:272mm;page-break-after:always;padding:6mm 4mm}
+ body.print-esheet .epage:last-child{page-break-after:auto}
+ @page{size:A4;margin:10mm}
+}
